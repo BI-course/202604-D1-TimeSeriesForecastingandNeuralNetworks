@@ -4,49 +4,37 @@
 
 ## Student Details
 
-**Name of the team on GitHub Classroom:**
+**Name of the team on GitHub Classroom:** D1
+
+**Chosen level:** Intermediate. **Stock:** Micron Technology (MU). **Data download date:** 3 December 2026.
 
 **Team Member Contributions:**
 
 **Member 1**
 
-| **Details**                                                                                        | **Comment** |
-|:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Details** | **Comment** |
+|:--|:--|
+| **Student ID:** | 167149 |
+| **Name:** | Maddox Kibati |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I set up the project, completed Notebook 1 (data download, quality checks and candlestick charts), built the Power BI dashboard and recorded the video. I learned that data has to be checked before any modelling, and that a column with the wrong type or date grouping can make a chart badly misleading. I also learned that a dashboard must show a manager the uncertainty as clearly as the forecast. Branch: https://github.com/BI-course/202604-D1-TimeSeriesForecastingandNeuralNetworks/tree/feature/maddox-setup-dashboard |
 
 **Member 2**
 
-| **Details**                                                                                        | **Comment** |
-|:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Details** | **Comment** |
+|:--|:--|
+| **Student ID:** | 151115 |
+| **Name:** | Tyrone Odhiambo |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I completed Notebook 2 (stationarity) and Notebook 3 (walk-forward validation and classical forecasts). I learned that Micron's closing price is non-stationary while its log return is stationary at the 5% level, which is why we forecast returns. I also learned that ARIMA(0,1,0) without a constant is the naive forecast, and that a slightly lower error means little without a significance test. Branch: https://github.com/BI-course/202604-D1-TimeSeriesForecastingandNeuralNetworks/tree/feature/tyron |
 
 **Member 3**
 
-| **Details**                                                                                        | **Comment** |
-|:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Details** | **Comment** |
+|:--|:--|
+| **Student ID:** | 155578 |
+| **Name:** | Justus Kamande |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I completed Notebook 4 (machine learning, feature ablation and the prediction range) and Notebook 7 (forecast horizons and CSV exports). I learned that more predictors and a more flexible model do not guarantee a better forecast. I also learned that a prediction range must be checked against actual outcomes: our 63-day range held only about 60% of them instead of 80%. Branch: https://github.com/BI-course/202604-D1-TimeSeriesForecastingandNeuralNetworks/tree/multivariate |
 
-**Member 4**
-
-| **Details**                                                                                        | **Comment** |
-|:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
-
-**Member 5**
-
-| **Details**                                                                                        | **Comment** |
-|:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+---
 
 ## Scenario
 
@@ -178,7 +166,7 @@ For all three tiers, submit the link to a short video (not more than 4 minutes) 
 
 | **Key**                | **Value** |
 |:-----------------------|:----------|
-| **Link to the video:** |           |
+| **Link to the video:** | https://drive.google.com/file/d/1z7HfsPNvd0FoOhGB8yyTVVcChmOlWPwy/view          |
 
 ---
 
@@ -218,3 +206,15 @@ A model that does **not** beat the naive forecast does not lose marks for that r
 - [ ] Your written verdict says plainly whether the model beats the naive forecast.
 - [ ] The video is not longer than 4 minutes and the link works without a login.
 - [ ] The contribution of every team member is filled in at the top of this file.
+
+---
+
+## Written Verdict
+
+**Does our model beat the naive forecast?** No, not by a margin we can trust. We tested exponential smoothing, ARMAX, Ridge regression and gradient boosting on days each model had not seen, using walk-forward validation. For the next day, the naive forecast had an RMSE of \$16.09. The best model, exponential smoothing, had \$16.04, about 0.3% lower. Ridge was practically equal to the naive forecast and gradient boosting was worse at \$16.20.
+
+**How do we know?** The Diebold-Mariano test asks whether a difference in accuracy is larger than chance would produce. No model passed it: the p-values ranged from 0.22 to 0.93, far above 0.05. Ridge also showed no significant difference at 5, 21 or 63 days. At 63 days its RMSE was \$138 against $115 for the naive forecast.
+
+**How much should you trust the 63-day forecast?** Very little as a price target. Ridge gives about \$745 for 1 March 2027, with a 10% to 90% range of about \$564 to $1,071. In past tests, the 63-day range contained only about 60% of actual prices, not the intended 80%. The next-day range has also weakened, covering 62% of outcomes in 2026. The real uncertainty is therefore wider than shown.
+
+**Our advice:** treat today's price as the best simple estimate and do not trade on these forecasts. 
